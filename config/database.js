@@ -1,4 +1,3 @@
-const { connect } = require('http2');
 const path = require('path');
 
 module.exports = ({ env }) => {

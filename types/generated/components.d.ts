@@ -38,7 +38,7 @@ export interface PreguntasFrecuentesPreguntasFrecuentes
   extends Struct.ComponentSchema {
   collectionName: 'components_preguntas_frecuentes_preguntas_frecuentes';
   info: {
-    displayName: 'Preguntas Frecuentes';
+    displayName: 'Pregunta frecuente';
   };
   attributes: {
     answer: Schema.Attribute.Text;
@@ -50,7 +50,7 @@ export interface SharedCaracteristicaServicio extends Struct.ComponentSchema {
   collectionName: 'components_shared_caracteristica_servicios';
   info: {
     description: '';
-    displayName: 'Caracteristica Servicio';
+    displayName: 'Caracter\u00EDstica de servicio';
   };
   attributes: {
     description: Schema.Attribute.Text;
@@ -75,7 +75,7 @@ export interface SharedInformacionAdicional extends Struct.ComponentSchema {
 export interface SharedMetaSocial extends Struct.ComponentSchema {
   collectionName: 'components_shared_meta_socials';
   info: {
-    displayName: 'metaSocial';
+    displayName: 'Red social';
     icon: 'project-diagram';
   };
   attributes: {
@@ -99,7 +99,7 @@ export interface SharedSeo extends Struct.ComponentSchema {
   collectionName: 'components_shared_seos';
   info: {
     description: '';
-    displayName: 'seo';
+    displayName: 'SEO';
     icon: 'search';
   };
   attributes: {
@@ -125,7 +125,7 @@ export interface SharedSeo extends Struct.ComponentSchema {
 }
 
 declare module '@strapi/strapi' {
-  export module Public {
+  export namespace Public {
     export interface ComponentSchemas {
       'legal.accionista': LegalAccionista;
       'legal.persona': LegalPersona;

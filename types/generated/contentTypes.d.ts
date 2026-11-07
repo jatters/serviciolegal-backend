@@ -249,6 +249,7 @@ export interface AdminSession extends Struct.CollectionTypeSchema {
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'admin::session'> &
       Schema.Attribute.Private;
+    metadata: Schema.Attribute.JSON & Schema.Attribute.Private;
     origin: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Private;
@@ -431,6 +432,8 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
     publishedAt: Schema.Attribute.DateTime;
     registrationToken: Schema.Attribute.String & Schema.Attribute.Private;
     resetPasswordToken: Schema.Attribute.String & Schema.Attribute.Private;
+    resetPasswordTokenExpiresAt: Schema.Attribute.DateTime &
+      Schema.Attribute.Private;
     roles: Schema.Attribute.Relation<'manyToMany', 'admin::role'> &
       Schema.Attribute.Private;
     updatedAt: Schema.Attribute.DateTime;
@@ -537,7 +540,7 @@ export interface ApiArticuloLsArticuloLs extends Struct.CollectionTypeSchema {
   collectionName: 'articulos_ls';
   info: {
     description: '';
-    displayName: 'Articulos Ls Consulting';
+    displayName: 'Art\u00EDculos LS Consulting';
     pluralName: 'articulos-ls';
     singularName: 'articulo-ls';
   };
@@ -604,7 +607,7 @@ export interface ApiArticuloArticulo extends Struct.CollectionTypeSchema {
   collectionName: 'articulos';
   info: {
     description: '';
-    displayName: 'Articulos';
+    displayName: 'Art\u00EDculos';
     pluralName: 'articulos';
     singularName: 'articulo';
   };
@@ -673,7 +676,7 @@ export interface ApiCatServiceLsCatServiceLs
   collectionName: 'cats_services_ls';
   info: {
     description: '';
-    displayName: 'Categorias Servicio LS';
+    displayName: 'Categor\u00EDas de servicio LS';
     pluralName: 'cats-services-ls';
     singularName: 'cat-service-ls';
   };
@@ -745,7 +748,7 @@ export interface ApiCategoriaServicioCategoriaServicio
   collectionName: 'categoria_servicios';
   info: {
     description: '';
-    displayName: 'Categoria Servicio';
+    displayName: 'Categor\u00EDas de servicio';
     pluralName: 'categoria-servicios';
     singularName: 'categoria-servicio';
   };
@@ -840,7 +843,7 @@ export interface ApiCategoriaCategoria extends Struct.CollectionTypeSchema {
   collectionName: 'categorias';
   info: {
     description: '';
-    displayName: 'Categorias de Articulos';
+    displayName: 'Categor\u00EDas de art\u00EDculos';
     pluralName: 'categorias';
     singularName: 'categoria';
   };
@@ -898,7 +901,7 @@ export interface ApiCompanyLsCompanyLs extends Struct.SingleTypeSchema {
   collectionName: 'companies_ls';
   info: {
     description: '';
-    displayName: 'Compa\u00F1ia LS consulting';
+    displayName: 'Compa\u00F1\u00EDa LS Consulting';
     pluralName: 'companies-ls';
     singularName: 'company-ls';
   };
@@ -1277,7 +1280,7 @@ export interface ApiFaqLsFaqLs extends Struct.CollectionTypeSchema {
   collectionName: 'faqs_ls';
   info: {
     description: '';
-    displayName: 'FAQ LS Consulting';
+    displayName: 'Preguntas frecuentes LS Consulting';
     pluralName: 'faqs-ls';
     singularName: 'faq-ls';
   };
@@ -1327,7 +1330,7 @@ export interface ApiFaqFaq extends Struct.CollectionTypeSchema {
   collectionName: 'faqs';
   info: {
     description: '';
-    displayName: 'FAQ';
+    displayName: 'Preguntas frecuentes';
     pluralName: 'faqs';
     singularName: 'faq';
   };
@@ -1371,7 +1374,7 @@ export interface ApiInicioLsConsultingInicioLsConsulting
   collectionName: 'inicio_ls_consultings';
   info: {
     description: '';
-    displayName: 'Inicio Ls Consulting';
+    displayName: 'Inicio LS Consulting';
     pluralName: 'inicio-ls-consultings';
     singularName: 'inicio-ls-consulting';
   };
@@ -1607,7 +1610,7 @@ export interface ApiPolicyLsPolicyLs extends Struct.SingleTypeSchema {
   collectionName: 'polices_ls';
   info: {
     description: '';
-    displayName: 'Politica de privacidad LS';
+    displayName: 'Pol\u00EDtica de privacidad LS';
     pluralName: 'polices-ls';
     singularName: 'policy-ls';
   };
@@ -1659,7 +1662,7 @@ export interface ApiPoliticaDePrivacidadPoliticaDePrivacidad
   collectionName: 'politicas_de_privacidad';
   info: {
     description: '';
-    displayName: 'Politica de privacidad';
+    displayName: 'Pol\u00EDtica de privacidad';
     pluralName: 'politicas-de-privacidad';
     singularName: 'politica-de-privacidad';
   };
@@ -1710,7 +1713,7 @@ export interface ApiServicioLsServicioLs extends Struct.CollectionTypeSchema {
   collectionName: 'servicios_ls';
   info: {
     description: '';
-    displayName: 'Servicios Ls Consulting';
+    displayName: 'Servicios LS Consulting';
     pluralName: 'servicios-ls';
     singularName: 'servicio-ls';
   };
@@ -1959,7 +1962,7 @@ export interface ApiStatutesRequestStatutesRequest
   extends Struct.CollectionTypeSchema {
   collectionName: 'statutes_requests';
   info: {
-    displayName: 'Solicitud Estatuto';
+    displayName: 'Solicitudes de estatutos';
     pluralName: 'statutes-requests';
     singularName: 'statutes-request';
   };
@@ -2609,7 +2612,7 @@ export interface PluginUsersPermissionsUser
 }
 
 declare module '@strapi/strapi' {
-  export module Public {
+  export namespace Public {
     export interface ContentTypeSchemas {
       'admin::api-token': AdminApiToken;
       'admin::api-token-permission': AdminApiTokenPermission;

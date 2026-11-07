@@ -4,7 +4,7 @@
   "info": {
     "singularName": "statutes-request",
     "pluralName": "statutes-requests",
-    "displayName": "Solicitud Estatuto"
+    "displayName": "Solicitudes de estatutos"
   },
   "options": {
     "draftAndPublish": false
