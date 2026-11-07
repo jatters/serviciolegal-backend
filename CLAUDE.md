@@ -12,7 +12,7 @@ yarn start
 yarn strapi ts:generate-types
 ```
 
-Es Yarn 1 (lockfile v1). Node `>=20 <25`; la imagen Docker usa Node 22.
+Es Yarn 1 (lockfile v1). Node `>=20 <25`; la imagen Docker usa Node 24.22.1.
 
 `yarn upgrade` y `yarn upgrade:dry` ejecutan `@strapi/upgrade` con `npx` internamente. Después de usarlos, corre `yarn install` y confirma que no quedó un `package-lock.json`.
 
@@ -94,5 +94,4 @@ Verifica que sigan vigentes antes de tomarlos como ciertos.
 
 - El índice `servicio` no excluye los servicios con `isHidden`, así que pueden aparecer en la búsqueda.
 - `description` está en `searchableAttributes` de `servicio`, pero `transformEntry` no la envía. Además, ese `transformEntry` lee `entry.content`, un campo que no existe en el schema.
-- La cabecera del `Dockerfile` indica la versión `5-44.0`, mientras `package.json` ya usa 5.61.0.
 - `config/middlewares.js` solo permite imágenes de los dominios de Servicio Legal en la CSP.
