@@ -1,10 +1,10 @@
-# version: 5-61.0
-# image: jatters/serviciolegal-strapi:5-61.0
+# version: 5-68.0
+# image: jatters/serviciolegal-strapi:5-68.0
 #
-# Build: docker build -t jatters/serviciolegal-strapi:5-61.0 .
+# Build: docker build -t jatters/serviciolegal-strapi:5-68.0 .
 # Run:   docker run -d --env-file .env -p 1337:1337 \
 #          -v $(pwd)/uploads:/opt/app/public/uploads \
-#          jatters/serviciolegal-strapi:5-61.0
+#          jatters/serviciolegal-strapi:5-68.0
 
 # ============================================
 # Stage 1: dependencies (full install incl. devDeps)

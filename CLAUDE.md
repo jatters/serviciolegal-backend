@@ -12,7 +12,7 @@ yarn start
 yarn strapi ts:generate-types
 ```
 
-Es Yarn 1 (lockfile v1). Node `>=20 <25`; la imagen Docker usa Node 24.22.1.
+Es Yarn 1 (lockfile v1). Node `>=22 <25`; la imagen Docker usa Node 24.22.1.
 
 `yarn upgrade` y `yarn upgrade:dry` ejecutan `@strapi/upgrade` con `npx` internamente. Después de usarlos, corre `yarn install` y confirma que no quedó un `package-lock.json`.
 
